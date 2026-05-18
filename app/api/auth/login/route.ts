@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { users } from '@/data/users';
 
 export async function POST(request: Request) {
@@ -12,6 +13,15 @@ export async function POST(request: Request) {
     if (user) {
       // Exclude password from the returned object
       const { password: _, ...userWithoutPassword } = user;
+      
+      const cookieStore = await cookies();
+      cookieStore.set('auth_token', JSON.stringify(userWithoutPassword), {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+        maxAge: 60 * 60 * 24 * 7, // 1 week
+      });
+
       return NextResponse.json(userWithoutPassword, { status: 200 });
     }
 

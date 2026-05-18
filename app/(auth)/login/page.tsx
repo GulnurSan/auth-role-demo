@@ -27,7 +27,6 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (res.ok) {
-        localStorage.setItem('user', JSON.stringify(data));
         router.push('/dashboard');
       } else {
         setError(data.error || 'Giriş başarısız');

@@ -1,14 +1,27 @@
+import Link from 'next/link';
+
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start text-center sm:text-left">
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl">
-          Auth & Role Demo
-        </h1>
-        <p className="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Veri Modelleri Hazır
-        </p>
-      </main>
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 font-sans p-6">
+      <div className="bg-white border border-slate-200 rounded-xl p-10 shadow-sm text-center max-w-lg w-full space-y-6">
+        <div className="space-y-3">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-800">
+            SYSTEM ACCESS GATEWAY
+          </h1>
+          <p className="text-slate-500 text-sm sm:text-base font-medium">
+            Güvenli Kimlik Doğrulama ve Rol Yönetim Simülasyonu
+          </p>
+        </div>
+
+        <div className="pt-4">
+          <Link
+            href="/login"
+            className="inline-block bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-lg px-6 py-3 transition-colors duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500"
+          >
+            Sisteme Giriş Yap
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

@@ -9,13 +9,30 @@ export default function DashboardPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (!storedUser) {
-      router.push('/login');
-    } else {
-      setUser(JSON.parse(storedUser));
-    }
+    const fetchUser = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (res.ok) {
+          const data = await res.json();
+          setUser(data);
+        } else {
+          router.push('/login');
+        }
+      } catch (error) {
+        router.push('/login');
+      }
+    };
+    fetchUser();
   }, [router]);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      router.push('/login');
+    } catch (error) {
+      console.error('Logout failed', error);
+    }
+  };
 
   if (!user) {
     return (
@@ -40,10 +57,7 @@ export default function DashboardPage() {
             </p>
           </div>
           <button
-            onClick={() => {
-              localStorage.removeItem('user');
-              router.push('/login');
-            }}
+            onClick={handleLogout}
             className="text-sm font-medium text-red-500 hover:text-red-400 transition-colors duration-200"
           >
             Güvenli Çıkış
@@ -81,8 +95,8 @@ export default function DashboardPage() {
               <div className="sm:col-span-2 space-y-2 pt-2 border-t border-slate-100">
                 <p className="text-xs text-slate-400 uppercase tracking-wide font-medium">Yetki Seviyesi</p>
                 <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold tracking-wide ${user.role === 'ADMIN'
-                    ? 'bg-sky-50 text-sky-700 border border-sky-100'
-                    : 'bg-slate-100 text-slate-700 border border-slate-200'
+                  ? 'bg-sky-50 text-sky-700 border border-sky-100'
+                  : 'bg-slate-100 text-slate-700 border border-slate-200'
                   }`}>
                   {user.role}
                 </span>
