@@ -19,6 +19,19 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
+  // Admin sayfasına erişim kontrolü (RBAC)
+  if (token && pathname.startsWith('/dashboard/admin-settings')) {
+    try {
+      const user = JSON.parse(token);
+      if (user.role !== 'ADMIN') {
+        return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
+      }
+    } catch (e) {
+      // Hatalı token durumunda giriş sayfasına at
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+  }
+
   return NextResponse.next();
 }
 

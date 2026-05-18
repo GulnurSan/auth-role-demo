@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { User } from '@/types';
 
 export default function DashboardPage() {
@@ -115,9 +116,12 @@ export default function DashboardPage() {
                 Güvenlik Ayarları
               </button>
               {user.role === 'ADMIN' && (
-                <button className="px-4 py-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg text-sm font-medium text-sky-700 transition-colors shadow-sm">
+                <Link
+                  href="/dashboard/admin-settings"
+                  className="inline-block px-4 py-2.5 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-lg text-sm font-medium text-sky-500 transition-colors shadow-sm"
+                >
                   Sistem Ayarları
-                </button>
+                </Link>
               )}
             </div>
           </div>
