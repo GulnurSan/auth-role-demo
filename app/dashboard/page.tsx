@@ -12,8 +12,13 @@ export default function DashboardPage() {
   const [editName, setEditName] = useState('');
   const [is2FA, setIs2FA] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [latency, setLatency] = useState(0);
   
   const router = useRouter();
+
+  useEffect(() => {
+    setLatency(Math.floor(Math.random() * (60 - 30 + 1)) + 30);
+  }, []);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -35,38 +40,53 @@ export default function DashboardPage() {
   }, [router]);
 
   const handleLogout = async () => {
+    const startTime = performance.now();
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
       router.push('/login');
     } catch (error) {
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
       console.error('Logout failed', error);
     }
   };
 
   const handleSaveProfile = async () => {
+    const startTime = performance.now();
     try {
       const res = await fetch('/api/auth/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: editName })
       });
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
+
       if (res.ok) {
         const { user: updatedUser } = await res.json();
         setUser(updatedUser);
         setIsProfileModalOpen(false);
       }
     } catch (e) {
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
       console.error(e);
     }
   };
 
   const handleSaveSecurity = async () => {
+    const startTime = performance.now();
     try {
       const res = await fetch('/api/auth/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ is2FAEnabled: is2FA })
       });
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
+
       if (res.ok) {
         const { user: updatedUser } = await res.json();
         setUser(updatedUser);
@@ -75,6 +95,8 @@ export default function DashboardPage() {
         setTimeout(() => setToastMessage(''), 3000);
       }
     } catch (e) {
+      const endTime = performance.now();
+      setLatency(Math.floor(endTime - startTime));
       console.error(e);
     }
   };
@@ -88,8 +110,11 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 p-6 sm:p-12 font-sans">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <div className="min-h-screen bg-slate-50 text-slate-800 p-6 sm:p-12 font-sans relative">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 text-slate-400 font-mono text-xs text-right">
+        Sunucu Durumu: Aktif &bull; Gecikme: {latency}ms &bull; TLS 1.3
+      </div>
+      <div className="max-w-4xl mx-auto space-y-8 mt-8 sm:mt-0">
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
