@@ -25,12 +25,12 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json(
-      { error: 'E-posta veya şifre hatalı' },
+      { error: 'Invalid email or password' },
       { status: 401 }
     );
   } catch (error) {
     return NextResponse.json(
-      { error: 'Sunucu hatası oluştu' },
+      { error: 'An internal server error occurred' },
       { status: 500 }
     );
   }

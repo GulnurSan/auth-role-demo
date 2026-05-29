@@ -12,10 +12,10 @@ export default function UnauthorizedPage() {
         
         <div className="space-y-3">
           <h1 className="text-xl font-medium tracking-wide text-slate-700">
-            403 Forbidden - Erişim Yetkiniz Yok
+            403 Forbidden - Access Denied
           </h1>
           <p className="text-slate-500 text-sm font-medium">
-            Bu alana erişim yetkiniz bulunmamaktadır. Lütfen sistem yöneticisiyle iletişime geçin.
+            You do not have permission to access this area. Please contact your system administrator.
           </p>
         </div>
         
@@ -24,7 +24,7 @@ export default function UnauthorizedPage() {
             href="/dashboard"
             className="inline-block bg-sky-400 hover:bg-sky-500 text-white font-medium rounded-lg px-6 py-2.5 transition-colors duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-400"
           >
-            Dashboard'a Geri Dön
+            Back to Dashboard
           </Link>
         </div>
       </div>

@@ -7,7 +7,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  password?: string; // Şifre opsiyonel olabilir veya test amaçlı string tutulabilir.
+  password?: string; // Optional field, stored plain for testing and validation simulation.
   role: UserRole;
   is2FAEnabled?: boolean;
 }

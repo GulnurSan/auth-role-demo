@@ -58,12 +58,12 @@ export default function LoginPage() {
         if (newAttempts >= 3) {
           setLockoutCountdown(30);
         }
-        setError(data.error || 'Giriş başarısız');
+        setError(data.error || 'Authentication failed');
       }
     } catch (err) {
       const endTime = performance.now();
       setLatency(Math.floor(endTime - startTime));
-      setError('Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.');
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-800 p-6 font-sans relative">
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 text-slate-400 font-mono text-xs text-right">
-        Sunucu Durumu: Aktif &bull; Gecikme: {latency}ms &bull; TLS 1.3
+        Server Status: Active &bull; Latency: {latency}ms &bull; TLS 1.3
       </div>
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-8 shadow-[0_4px_20px_-4px_rgba(14,165,233,0.1)] space-y-8">
 
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
         {lockoutCountdown > 0 && (
           <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600 text-center font-medium shadow-sm">
-            [GÜVENLİK ALARMI]: Çok fazla hatalı deneme yapıldı. Sistem {lockoutCountdown} saniye boyunca kilitlenmiştir.
+            [SECURITY ALERT]: Too many failed attempts. System locked for {lockoutCountdown} seconds.
           </div>
         )}
 
@@ -102,14 +102,14 @@ export default function LoginPage() {
           <div className="space-y-4">
             <div className="space-y-1.5">
               <label className="block text-sm font-medium text-slate-600" htmlFor="email">
-                E-posta Adresi
+                Email Address
               </label>
               <input
                 id="email"
                 type="email"
                 required
                 className="block w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-colors duration-200 shadow-sm"
-                placeholder="ornek@sistem.com"
+                placeholder="example@system.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -117,7 +117,7 @@ export default function LoginPage() {
 
             <div className="space-y-1.5">
               <label className="block text-sm font-medium text-slate-600" htmlFor="password">
-                Şifre
+                Password
               </label>
               <input
                 id="password"
@@ -142,7 +142,7 @@ export default function LoginPage() {
             disabled={loading || lockoutCountdown > 0}
             className="w-full py-2.5 px-4 rounded-lg text-sm font-medium text-white bg-sky-600 hover:bg-sky-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
           >
-            {loading ? 'Doğrulanıyor...' : lockoutCountdown > 0 ? `Kilitli (${lockoutCountdown}s)` : 'Giriş Yap'}
+            {loading ? 'Verifying...' : lockoutCountdown > 0 ? `Locked (${lockoutCountdown}s)` : 'Sign In'}
           </button>
         </form>
       </div>

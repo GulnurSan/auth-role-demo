@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛡️ Auth & Role-Based Access Control (RBAC) Portal
 
-## Getting Started
+A lightweight, secure, and production-grade authentication simulator designed with a "Soft, Boxed, and Minimalist" visual aesthetic to showcase enterprise-level security implementation and Role-Based Access Control (RBAC) in modern web applications.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🎯 Key Engineering Features
+
+### 🔒 Server-Side Security (Middleware & Session Cookies)
+*   **Edge-Ready Middleware Protection:** Every request to protected dashboard layouts is intercepted at the edge via Next.js `middleware.ts`. Authenticated tokens are decoded and validated on the fly.
+*   **HttpOnly Session Cookies:** User credentials and sessions are persisted via highly secure, `httpOnly` cookies, shielding the application from Cross-Site Scripting (XSS) token theft.
+
+### 🛡️ Cyber Defense (Anti-Brute Force Protection Lockout & 403 Forbidden Shield)
+*   **Dynamic Lockout Circuit Breaker:** Protects login endpoints from brute-force attempts by keeping track of consecutive failed logins. Exceeding 3 failed logins triggers a client-side and server-side lockout mechanism for 30 seconds.
+*   **403 Forbidden Shield:** Implements robust authorization boundaries. Standard users (`USER` role) attempting to access administrative sections (`ADMIN` role) are instantly redirected to a secure, styled `403 Forbidden` page with clean fallback navigation.
+
+### ⚡ Network Layer (Dynamic Latency Simulation & TLS 1.3 Metrics Panel)
+*   **Real-Time Latency Tracking:** Simulates real-world network fluctuations. Every API response and server-side transition calculates its dynamic request-response delta to display live latency metrics in a sleek system console.
+*   **TLS 1.3 & Server Status Monitoring:** A custom, low-impact status bar in the UI displays real-time telemetry indicating network protocols, active connections, and environment statistics.
+
+---
+
+## 🏛️ Architecture & Data Flow
+
+Below is the minimalist data flow demonstrating user verification, middleware gating, and role-based interface rendering:
+
+```
+                            [ Client Browser ]
+                                    │
+                       (Fetch / API request + Cookies)
+                                    │
+                                    ▼
+                          [ Next.js Middleware ] ── Check auth_token
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+             [ Token Missing ]              [ Token Validated ]
+                    │                               │
+                    ▼                               ▼
+            Redirect to /login             Verify User Role
+                                                    │
+                                    ┌───────────────┴───────────────┐
+                                    │                               │
+                             [ Role = USER ]                [ Role = ADMIN ]
+                                    │                               │
+                    ┌───────────────┴───────────────┐               │
+                    │                               │               │
+             Access Dashboard               Access /admin-settings  │
+             - Profile Edit                 - View System Logs      │
+             - 2FA Toggle                   - Edit Firewall Rules   │
+             - Admin Gate (Blocked)         - Full Console Access   ◄┘
+                    │
+                    ▼
+           Redirects to /unauthorized (403)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Tech Stack & UI Principles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Core Stack
+*   **Next.js 15+ (App Router):** Leverages server actions, file-system routing, and strict layout boundary management.
+*   **TypeScript:** Type-safe development with strict interface definitions ensuring robust data integrity.
+*   **Tailwind CSS:** Dynamic layout structures with clean utility class structures.
 
-## Learn More
+### UI & UX Aesthetics (Soft, Boxed, and Simple)
+*   **Curated HSL Slate Palette:** Features a soft white and light slate background (`bg-slate-50`) paired with a dynamic sky blue accent brand system.
+*   **Containerized (Boxed) UI Layouts:** Follows a strict grid structure using rounded containers (`rounded-xl`), delicate borders (`border-slate-200`), and lightweight shadows (`shadow-sm`) to provide a structured dashboard feel.
+*   **Interactive Micro-animations:** Fluid interactive elements, scale transitions, loading spinners, toggles, and animated toast messages that enhance feedback loops without cluttering the screen.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Follow these steps to spin up the simulator locally on your machine.
 
-## Deploy on Vercel
+### Prerequisites
+*   Node.js 18.x or higher
+*   npm 9.x or higher
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1.  **Clone the Repository:**
+    ```bash
+    git clone https://github.com/GulnurSan/auth-role-demo.git
+    cd auth-role-demo
+    ```
+
+2.  **Install Dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Run Development Server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  **Access the Application:**
+    Open [http://localhost:3000](http://localhost:3000) on your browser to view the interactive portal.
+
+### Test Credentials
+To simulate role-based authorization rules, log in with the following accounts:
+
+*   **Administrator User:**
+    *   **Email:** `admin@example.com`
+    *   **Password:** `password123`
+    *   **Access:** Full access to Dashboard & System Settings.
+*   **Standard User:**
+    *   **Email:** `user@example.com`
+    *   **Password:** `password123`
+    *   **Access:** Access to Dashboard only (gated from System Settings).

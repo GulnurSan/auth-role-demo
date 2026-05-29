@@ -9,17 +9,17 @@ export function middleware(request: NextRequest) {
   const isHomePage = pathname === '/';
   const isDashboardPage = pathname.startsWith('/dashboard');
 
-  // Kullanıcı giriş yapmamışsa ve korumalı sayfaya gitmeye çalışıyorsa
+  // If user is not authenticated and attempts to access protected dashboard routes
   if (!token && isDashboardPage) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  // Kullanıcı giriş yapmışsa ve login veya ana sayfaya gitmeye çalışıyorsa
+  // If user is authenticated and attempts to access auth or index pages
   if (token && (isAuthPage || isHomePage)) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
-  // Admin sayfasına erişim kontrolü (RBAC)
+  // Role-Based Access Control (RBAC) verification for admin settings
   if (token && pathname.startsWith('/dashboard/admin-settings')) {
     try {
       const user = JSON.parse(token);
@@ -27,7 +27,7 @@ export function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL('/dashboard/unauthorized', request.url));
       }
     } catch (e) {
-      // Hatalı token durumunda giriş sayfasına at
+      // In case of malformed token, redirect to login page
       return NextResponse.redirect(new URL('/login', request.url));
     }
   }

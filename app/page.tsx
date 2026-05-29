@@ -9,7 +9,7 @@ export default function Home() {
             SYSTEM ACCESS GATEWAY
           </h1>
           <p className="text-slate-500 text-sm sm:text-base font-medium">
-            Güvenli Kimlik Doğrulama ve Rol Yönetim Simülasyonu
+            Secure Authentication and Role Management Simulation
           </p>
         </div>
 
@@ -18,7 +18,7 @@ export default function Home() {
             href="/login"
             className="inline-block bg-sky-600 hover:bg-sky-500 text-white font-medium rounded-lg px-6 py-3 transition-colors duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500"
           >
-            Sisteme Giriş Yap
+            Access the Gateway
           </Link>
         </div>
       </div>
